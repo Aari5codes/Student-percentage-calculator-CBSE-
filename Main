@@ -1,0 +1,29 @@
+print(" Student Percentage Calculator ")
+
+grade = int(input("Enter your class (1–12): "))
+
+marks = []
+
+def get_marks(subject):
+    return float(input(f"Enter marks for {subject} (out of 100): "))
+
+if grade <= 8:
+    subjects = ["English", "Math", "2nd Language", "3rd Language", "Science", "Social Studies"]
+elif 9 <= grade <= 10:
+    subjects = ["English", "Math", "2nd Language", "Science", "Social Studies", "AI"]
+else:
+    subjects = []
+    n = int(input("How many subjects do you have? "))
+    for i in range(n):
+        subjects.append(input(f"Enter subject {i+1} name: "))
+
+for sub in subjects:
+    marks.append(get_marks(sub))
+
+total = sum(marks)
+percentage = total / (len(subjects) * 100) * 100
+
+print("\n RESULTS ")
+print("Subjects:", ", ".join(subjects))
+print("Total Marks:", total)
+print("Percentage:", round(percentage, 2), "%")
